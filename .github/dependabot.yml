@@ -1,0 +1,29 @@
+# Automatic package updates.
+# Every Monday morning Dependabot opens at most one PR with all the
+# minor and patch updates together. Security fixes come straight away
+# in their own grouped PR. Major versions (Next 16, ESLint 10 and so on)
+# are left out on purpose, because they can need code changes.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories: ["/"]
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/London"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      weekly-updates:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      security-fixes:
+        applies-to: security-updates
+        patterns: ["*"]
